@@ -1,0 +1,10 @@
+{
+  "fileName": "loot-demo.json",
+  "title": "Inventaire de fichiers fictif",
+  "description": "Ces chemins sont des exemples et aucun fichier n'est lu.",
+  "records": [
+    { "label": "Nom d'exemple", "value": "sample-profile.txt" },
+    { "label": "Extrait fictif", "value": "Document de démonstration sans donnée sensible." },
+    { "label": "Lecture réelle", "value": "Non effectuée" }
+  ]
+}

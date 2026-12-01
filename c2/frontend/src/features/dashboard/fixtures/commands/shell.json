@@ -1,0 +1,10 @@
+{
+  "fileName": "shell-demo.json",
+  "title": "Sortie de shell fictive",
+  "description": "Aucun shell et aucune commande ne sont lancés.",
+  "records": [
+    { "label": "Sortie", "value": "SIMULATION UNIQUEMENT" },
+    { "label": "Détail", "value": "Aucune commande n'a été exécutée." },
+    { "label": "Processus créé", "value": "Non" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "fileName": "crack-demo.json",
+  "title": "Résultat de test fictif",
+  "description": "Aucun condensat n'est traité et aucun calcul n'est lancé.",
+  "records": [
+    { "label": "Référence de démonstration", "value": "DEMO-MATERIAL-001" },
+    { "label": "Résultat", "value": "Simulation uniquement" },
+    { "label": "Calcul réel", "value": "Non effectué" }
+  ]
+}

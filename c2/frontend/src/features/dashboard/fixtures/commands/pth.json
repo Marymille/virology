@@ -1,0 +1,10 @@
+{
+  "fileName": "pth-demo.json",
+  "title": "Événement d'authentification fictif",
+  "description": "Aucun secret ni mécanisme d'authentification n'est utilisé.",
+  "records": [
+    { "label": "Compte de démonstration", "value": "demo-user" },
+    { "label": "Hôte fictif", "value": "LAB-SERVER-01" },
+    { "label": "Authentification réelle", "value": "Aucune" }
+  ]
+}

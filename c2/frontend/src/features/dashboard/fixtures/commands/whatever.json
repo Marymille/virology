@@ -1,0 +1,10 @@
+{
+  "fileName": "whatever-demo.json",
+  "title": "Événement personnalisé fictif",
+  "description": "Entrée générique sans effet sur la machine.",
+  "records": [
+    { "label": "Référence", "value": "LAB-CUSTOM-DEMO-001" },
+    { "label": "Type", "value": "Donnée synthétique" },
+    { "label": "Action réelle", "value": "Aucune" }
+  ]
+}

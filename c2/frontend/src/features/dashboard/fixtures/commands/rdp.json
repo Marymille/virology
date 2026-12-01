@@ -1,0 +1,10 @@
+{
+  "fileName": "rdp-demo.json",
+  "title": "Événement RDP fictif",
+  "description": "Aucune connexion distante n'est tentée.",
+  "records": [
+    { "label": "Machine de démonstration", "value": "LAB-PC-01" },
+    { "label": "Événement", "value": "Connexion simulée" },
+    { "label": "Connexion réelle", "value": "Aucune" }
+  ]
+}

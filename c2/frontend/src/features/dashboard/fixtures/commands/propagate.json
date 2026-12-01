@@ -1,0 +1,10 @@
+{
+  "fileName": "propagate-demo.json",
+  "title": "Événement réseau fictif",
+  "description": "Les hôtes sont des identifiants de laboratoire inventés.",
+  "records": [
+    { "label": "Origine fictive", "value": "LAB-NODE-01" },
+    { "label": "Destination fictive", "value": "LAB-NODE-02" },
+    { "label": "Trafic réseau réel", "value": "Aucun" }
+  ]
+}

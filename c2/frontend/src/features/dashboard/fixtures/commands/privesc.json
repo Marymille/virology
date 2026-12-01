@@ -1,0 +1,10 @@
+{
+  "fileName": "privesc-demo.json",
+  "title": "Observation de laboratoire fictive",
+  "description": "Aucun contrôle système ni changement de privilège n'est effectué.",
+  "records": [
+    { "label": "Référence", "value": "LAB-FINDING-DEMO-001" },
+    { "label": "Résultat", "value": "Événement synthétique" },
+    { "label": "Modification réelle", "value": "Aucune" }
+  ]
+}

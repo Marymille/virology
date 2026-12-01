@@ -1,0 +1,10 @@
+{
+  "fileName": "keylog-demo.json",
+  "title": "Journal de saisie fictif",
+  "description": "Exemple statique réservé à la démonstration.",
+  "records": [
+    { "label": "Repère", "value": "T+00:01" },
+    { "label": "Entrée", "value": "DEMO-TEXT-001" },
+    { "label": "Collecte réelle", "value": "Non effectuée" }
+  ]
+}

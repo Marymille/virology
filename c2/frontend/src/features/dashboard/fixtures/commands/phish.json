@@ -1,0 +1,10 @@
+{
+  "fileName": "phish-demo.json",
+  "title": "Alerte de scénario fictive",
+  "description": "Aucun message n'est rédigé, envoyé ou présenté à un utilisateur.",
+  "records": [
+    { "label": "Référence", "value": "LAB-MAIL-DEMO-001" },
+    { "label": "Événement", "value": "Scénario de sensibilisation simulé" },
+    { "label": "Interaction réelle", "value": "Aucune" }
+  ]
+}

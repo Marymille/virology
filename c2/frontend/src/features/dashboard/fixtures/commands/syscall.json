@@ -1,0 +1,10 @@
+{
+  "fileName": "syscall-demo.json",
+  "title": "Trace système fictive",
+  "description": "Aucun appel système n'est exécuté.",
+  "records": [
+    { "label": "Événement", "value": "DEMO-SYSCALL-001" },
+    { "label": "Mode", "value": "Simulation" },
+    { "label": "Exécution réelle", "value": "Non" }
+  ]
+}
