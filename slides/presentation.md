@@ -9,20 +9,20 @@
 ## 2. Architecture
 
 ```text
-[Agent Python] <-- JSON sur localhost --> [Controleur Python]
+[Agent Go] <-- JSON sur localhost --> [Controleur Go]
                                       |
                                       +--> [Interface web locale]
 ```
 
-- `agent/agent.py` : agent de simulation persistant pendant la demonstration.
-- `controller/app.py` : controleur en ligne de commande.
-- `controller/web.py` : tableau de bord local.
-- `common/protocol.py` : messages et liste blanche de commandes.
+- `c2/cmd/agent` : agent de simulation.
+- `c2/cmd/controller` : controleur en ligne de commande.
+- `c2/cmd/server` : controleur et tableau de bord local.
+- `c2/internal/protocol` : messages et liste blanche de commandes.
 
 ## 3. Demonstration
 
-1. Lancer `python -m controller.web`.
-2. Lancer `python -m agent.agent` dans un second terminal.
+1. Lancer `go run ./cmd/server` depuis `c2`.
+2. Lancer `go run ./cmd/agent` depuis `c2` dans un second terminal.
 3. Ouvrir `http://127.0.0.1:8080`.
 4. Executer `status`, `heartbeat`, puis `get_demo_log`.
 5. Montrer l'etat de connexion et l'historique.

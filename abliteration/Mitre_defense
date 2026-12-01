@@ -1,0 +1,76 @@
+Scan réseau
+
+T1046 – Network Service Discovery
+(si scan plus large d'hôtes) T1018 – Remote System Discovery
+
+Keylog
+
+T1056.001 – Input Capture: Keylogging
+
+Port forwarding (exposer un port uniquement en distant, choix du port forwardé)
+
+T1572 – Protocol Tunneling
+T1090 – Proxy (notamment T1090.001 – Internal Proxy si c'est en interne)
+
+Dump de mots de passe en mémoire
+
+T1003 – OS Credential Dumping
+T1003.001 – LSASS Memory (cas Windows classique, type Mimikatz)
+
+Commande pré-enregistrée dans un .exe qui contacte directement les API Windows (via DLL, sans passer par la ligne de commande classique)
+
+T1106 – Native API (appel direct aux API Windows depuis le code, contournement des commandes shell classiques)
+Si l'objectif est de contourner des hooks en userland : T1055 – Process Injection peut aussi être pertinent selon l'implémentation exacte
+Si chargement de DLL spécifique : T1129 – Shared Modules
+
+
+
+T1046 / T1018 – Network / Remote System Discovery
+
+Détection :
+
+Surveiller les pics de connexions sortantes vers de multiples IP/ports en peu de temps depuis un seul hôte (signature typique d'un scan).
+Logs pare-feu/NDR : repérer les tentatives de connexion séquentielles sur des plages de ports.
+Sysmon Event ID 3 (network connection) corrélé avec un volume anormal de destinations distinctes.
+
+Mitigation : segmentation réseau, règles de rate-limiting sur le firewall interne, alerting SIEM sur seuils de connexions.
+
+T1056.001 – Input Capture: Keylogging
+
+Détection :
+
+Hooks clavier (SetWindowsHookEx) ou polling GetAsyncKeyState sont détectables via EDR qui surveille les appels API suspects.
+Sysmon : surveiller la création de processus avec accès à des API d'input, ou les DLL injectées dans explorer.exe/autres processus système.
+Présence de fichiers de dump/log inhabituels créés régulièrement sur disque.
+
+Mitigation : EDR avec détection comportementale sur les hooks clavier, restriction des privilèges d'accès aux API d'input.
+
+T1572 – Protocol Tunneling / T1090 – Proxy
+
+Détection :
+
+Analyse de trafic : volumes ou patterns de communication anormaux sur des ports/protocoles légitimes (DNS, HTTP) mais avec entropie ou fréquence suspecte.
+Inspection profonde de paquets (DPI) pour repérer un encapsulement non conforme au protocole annoncé.
+Corrélation NetFlow : connexions longue durée inhabituelles, ou volumes de données disproportionnés par rapport au protocole utilisé.
+
+Mitigation : proxy sortant obligatoire avec inspection SSL/TLS, whitelisting applicatif, DNS logging et analyse d'entropie des requêtes DNS.
+
+T1003 / T1003.001 – OS Credential Dumping / LSASS Memory
+
+Détection :
+
+Sysmon Event ID 10 (ProcessAccess) : alerter sur tout accès en lecture à lsass.exe par un processus non reconnu (signature classique de Mimikatz).
+Activer Credential Guard et LSA Protection (RunAsPPL) pour bloquer l'accès direct même avec privilèges élevés.
+Surveillance EDR des appels à MiniDumpWriteDump ou équivalents ciblant lsass.
+
+Mitigation : Windows Defender Credential Guard, LSA Protection, restriction des comptes avec privilèges de debug (SeDebugPrivilege).
+
+T1106 – Native API
+
+Détection :
+
+Plus difficile à détecter par signature car cela contourne les hooks API classiques (userland hooking des EDR).
+Nécessite une détection au niveau noyau (kernel callbacks, ETW - Event Tracing for Windows) plutôt qu'au niveau userland.
+Surveiller les appels syscall directs anormaux via des solutions EDR basées sur ETW (comme Microsoft Defender for Endpoint, Sysmon avec provider ETW).
+
+Mitigation : EDR de nouvelle génération s'appuyant sur ETW/kernel callbacks plutôt que sur l'interception API userland, qui est justement ce que cette technique contourne.

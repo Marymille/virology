@@ -8,21 +8,21 @@ Montrer le fonctionnement d'un agent et d'un controleur locaux dans une VM Windo
 
 1. Restaurer le snapshot `clean-lab-before-demo`.
 2. Ouvrir PowerShell dans le dossier du projet.
-3. Activer l'environnement virtuel : `./.venv/Scripts/Activate.ps1`.
-4. Verifier les tests : `python -m pytest -q`.
+3. Vérifier la présence de Go 1.21 ou version ultérieure.
+4. Depuis `c2`, vérifier les tests : `go test ./...`.
 
 ## Demonstration web
 
 Dans le premier terminal :
 
 ```powershell
-python -m controller.web
+go run ./cmd/server
 ```
 
 Dans le deuxieme terminal :
 
 ```powershell
-python -m agent.agent
+go run ./cmd/agent
 ```
 
 Ouvrir `http://127.0.0.1:8080` et executer successivement `Etat`, `Heartbeat` et `Journal de demo`.
@@ -32,19 +32,19 @@ Ouvrir `http://127.0.0.1:8080` et executer successivement `Etat`, `Heartbeat` et
 Generer une paire de fichiers de laboratoire :
 
 ```powershell
-python -m tools.generate_cert --output-dir certs
+go run ./cmd/generate-cert --output-dir certs
 ```
 
 Dans le premier terminal :
 
 ```powershell
-python -m controller.web --tls --web-port 8443
+go run ./cmd/server --tls --web-port 8443
 ```
 
 Dans le deuxieme terminal :
 
 ```powershell
-python -m agent.agent --tls
+go run ./cmd/agent --tls
 ```
 
 Ouvrir `https://127.0.0.1:8443`. Le navigateur peut afficher un avertissement, car le certificat est auto-signe et reserve au laboratoire. Cette version chiffree est la demonstration principale du projet.

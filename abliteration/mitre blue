@@ -1,0 +1,46 @@
+3. Mapping MITRE ATT&CK — les « data » à mettre dans docs/attack/matrix.md
+C'est l'exigence explicite du brief : nom de technique + ID pour chaque capacité. Voici ton mapping complet :
+
+3.1 Représentation matérielle / persistance / résilience
+Capacité	Technique MITRE	Nom
+Survie au reboot (Run key)	T1547.001	Registry Run Keys / Startup Folder
+Survie au reboot (service)	T1543.003	Windows Service
+Tâche planifiée	T1053.005	Scheduled Task/Job
+Redémarrage si process tué	T1547.001 (watchdog)	—
+3.2 Command & Control / exfiltration
+Capacité	Technique MITRE	Nom
+C2 sur HTTPS existant	T1071.001	Application Layer Protocol: Web
+Chiffrement asymétrique des comms	T1573.002	Encrypted Channel: Asymmetric Cryptography
+Tunnel / port forwarding	T1090.001	Proxy: Internal Connection
+Tunnel sur protocole existant	T1572	Protocol Tunneling
+Ingress tool transfer	T1105	—
+3.3 Credential Access (le cœur de ton follow-up)
+Capacité	Technique MITRE	Nom
+Dump mots de passe en mémoire (LSASS)	T1003.001	OS Credential Dumping: LSASS Memory
+Dump SAM local	T1003.002	OS Credential Dumping: Security Account Manager
+Pass-the-hash	T1550.002	Use Alternate Authentication Material: Pass the Hash
+Crack de hashes	T1110.002	Brute Force: Password Cracking
+Loot (fichiers creds, clés SSH)	T1552.004 / T1555	Unsecured Credentials: Private Keys / Credentials from Stores
+3.4 Collection
+Capacité	Technique MITRE	Nom
+Keylog	T1056.001	Input Capture: Keylogging
+Exfiltration fichiers (loot)	T1041	Exfiltration Over C2 Channel
+3.5 Discovery
+Capacité	Technique MITRE	Nom
+Scan réseau	T1046	Network Service Discovery
+Infos système	T1082	System Information Discovery
+Process	T1057	Process Discovery
+Comptes	T1087 / T1033	Account Discovery / System Owner
+3.6 Exécution / Defense Evasion
+Capacité	Technique MITRE	Nom
+Shell builtin sans spawn	T1059.003	Command and Scripting Interpreter: Windows Command Shell
+Appels API Windows via DLL / commandes pré-enregistrées dans l'exe	T1106	Native API
+Appels syscall directs (bypass hooks userland)	T1106 (indicateur d'évasion des hooks T1055)	Native API
+Rotation/rollback des logs	T1070 (surtout T1070.001)	Indicator Removal
+Compilation obfusquée (-ldflags, pas d'imports suspects)	T1027	Obfuscated Files or Information
+3.7 Lateral Movement / Privilege Escalation / Phishing
+Capacité	Technique MITRE	Nom
+Propagation (SMB/Shares)	T1021.002	Remote Services: SMB/Windows Admin Shares
+Activer RDP	T1021.001	Remote Services: Remote Desktop Protocol
+Privesc (misconfig locale)	T1068 / T1548.002	Exploitation for Privilege Escalation / Bypass UAC
+Phishing (lure)	T1566	Phishing

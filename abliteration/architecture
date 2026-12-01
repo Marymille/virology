@@ -1,0 +1,86 @@
+s0p0wn3d/
+│
+├── readme.md                      # Quickstart, badges, liens
+├── Makefile                       # build, build-agent, demo, test, clean
+├── .gitignore                     # bin/, dist/, node_modules/, *.exe, venv
+│
+├── server/                        # ── MODULE GO : contrôleur ──
+│   ├── go.mod                     # module s0p0wn3d/server
+│   ├── server.go                  # //go:embed web/dist
+│   │
+│   ├── cmd/
+│   │   ├── server/main.go         # point d'entrée : API REST + dashboard
+│   │   └── certtool/main.go       # CA, certificats serveur/agents
+│   │
+│   ├── internal/
+│   │   ├── api/
+│   │   │   ├── http.go            # endpoints REST
+│   │   │   ├── sessions.go        # registre des agents
+│   │   │   └── tasks.go           # file de tâches / résultats
+│   │   ├── protocol/
+│   │   │   ├── message.go         # structs requête/réponse
+│   │   │   └── crypto.go          # chiffrement asym. (signature/CA)
+│   │   ├── transport/
+│   │   │   └── tls.go             # mTLS, jitter, beaconing
+│   │   └── logging/
+│   │       └── audit.go           # journal des actions → rollback possible
+│   │
+│   └── web/
+│       ├── embed.go               # //go:embed all:dist
+│       └── dist/                  # build React (généré, committé en release)
+│
+├── agent/                         # ── MODULE GO : l'implant ──
+│   ├── go.mod                     # module s0p0wn3d/agent — DÉPENDANCES MINIMALES
+│   ├── cmd/agent/main.go           # seule entrée
+│   │
+│   └── internal/
+│       ├── core/
+│       │   ├── loop.go            # beacon + sleep/jitter
+│       │   └── jobs.go            # dispatch des tâches
+│       ├── transport/
+│       │   └── tls.go             # client HTTPS (cert de l'agent)
+│       ├── commands/              # 1 fichier = 1 capacité
+│       │   ├── registry.go        # table des commandes pré-enregistrées ← follow-up
+│       │   ├── shell.go           # builtin, sans spawn (T1059.003)
+│       │   ├── tunnel.go          # port forwarding (T1090.001)
+│       │   ├── creds.go           # dump mémoire LSASS via DLL (T1003.001)
+│       │   ├── keylog.go          # (T1056.001)
+│       │   ├── scan.go            # scan réseau (T1046) ← follow-up
+│       │   ├── rdp.go             # (T1021.001 / T1218.014 non)
+│       │   ├── loot.go
+│       │   ├── privesc.go
+│       │   └── syscall.go         # appels directs syscalls (T1106)
+│       └── persist/
+│           └── windows.go         # Run key / service / tâche planifiée
+│
+├── frontend/                      # ── REACT (Vite + TS) ──
+│   ├── vite.config.ts
+│   ├── package.json
+│   └── src/
+│       ├── app/                   # routing
+│       ├── components/
+│       ├── features/
+│       │   └── dashboard/          # sessions live, émission de tâches
+│       └── main.tsx
+│
+├── fixtures/                      # ── DONNÉES DÉMO ──
+│   ├── sessions.json
+│   └── tasks.json
+│
+├── scripts/
+│   ├── build-agent.sh             # GOOS=windows GOARCH=amd64 + -ldflags "-s -w"
+│   ├── release.sh
+│   └── lab-up.ps1                 # provisioning VM (manifest)
+│
+├── docs/
+│   ├── INSTALL.md
+│   ├── USAGE.md                   # tutoriels par commande
+│   ├── ARCHITECTURE.md            # schéma implant ↔ contrôleur
+│   ├── STEALTH.md                 # argumentaire anti AV/EDR
+│   ├── attack/
+│   │   ├── matrix.md              # ⚠ tableau complet (voir §3)
+│   │   └── blueteam/              # 1 note par capacité
+│   └── lab-manifest.md            # VM, OS, AV, snapshot
+│
+├── slides/
+└── tests/

@@ -1,0 +1,10 @@
+bin/
+server/web/dist/
+frontend/node_modules/
+frontend/dist/
+*.exe
+!agent/cmd/agent/*.go
+ca/
+*.pem
+*.key
+*.log

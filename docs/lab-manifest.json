@@ -8,8 +8,8 @@
     "snapshot": "clean-lab-before-demo"
   },
   "development": {
-    "python": "3.11",
-    "dependencies": ["pytest"],
+    "go": "1.21+",
+    "dependencies": [],
     "controller_host": "127.0.0.1",
     "controller_port": 8765,
     "web_host": "127.0.0.1",
